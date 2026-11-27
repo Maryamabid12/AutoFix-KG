@@ -1,0 +1,154 @@
+@prefix af:   <http://autofix-kg.org/ontology#> .
+@prefix afr:  <http://autofix-kg.org/resource/> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+
+<http://autofix-kg.org/ontology> a owl:Ontology ;
+    dct:title "AutoFix-KG Ontology"@en ;
+    dct:description "T-Box for car fault diagnosis and repair recommendation: Vehicle -> System -> Component -> FaultCode -> Symptom -> Cause -> Repair -> Part, with complaints/recalls as evidence."@en ;
+    dct:creator "Group KRR-32 (Maryam Abid, Shadab Ahad, Aftab Ahmad)" ;
+    owl:versionInfo "Iteration 1" .
+
+###########################################################################
+# CLASSES
+###########################################################################
+af:Make          a owl:Class ; rdfs:label "Make" ; rdfs:comment "Vehicle manufacturer, e.g. Honda."@en .
+af:VehicleModel  a owl:Class ; rdfs:label "Vehicle model" ; rdfs:comment "A model line, e.g. Honda Civic."@en .
+af:Vehicle       a owl:Class ; rdfs:label "Vehicle (model year)" ; rdfs:comment "A specific model-year, e.g. 2015 Honda Civic."@en .
+
+af:VehicleElement a owl:Class ; rdfs:label "Vehicle element" ; rdfs:comment "Anything that can be part of something else in a vehicle: a system or a component."@en .
+af:VehicleSystem  a owl:Class ; rdfs:subClassOf af:VehicleElement ; rdfs:label "Vehicle system" ; rdfs:comment "A system or sub-system, e.g. Engine, Ignition System."@en .
+af:Component      a owl:Class ; rdfs:subClassOf af:VehicleElement ; rdfs:label "Component" ; rdfs:comment "A physical, replaceable element, e.g. Ignition Coil."@en .
+
+# Component taxonomy (class-level hierarchy -> rdfs:subClassOf inference)
+af:PowertrainComponent       a owl:Class ; rdfs:subClassOf af:Component ; rdfs:label "Powertrain component" .
+af:EngineComponent           a owl:Class ; rdfs:subClassOf af:PowertrainComponent ; rdfs:label "Engine component" .
+af:IgnitionComponent         a owl:Class ; rdfs:subClassOf af:EngineComponent ; rdfs:label "Ignition component" .
+af:FuelComponent             a owl:Class ; rdfs:subClassOf af:EngineComponent ; rdfs:label "Fuel component" .
+af:CoolingComponent          a owl:Class ; rdfs:subClassOf af:EngineComponent ; rdfs:label "Cooling component" .
+af:LubricationComponent      a owl:Class ; rdfs:subClassOf af:EngineComponent ; rdfs:label "Lubrication component" .
+af:EmissionControlComponent  a owl:Class ; rdfs:subClassOf af:EngineComponent ; rdfs:label "Emission-control component" .
+af:IntakeAirComponent        a owl:Class ; rdfs:subClassOf af:EngineComponent ; rdfs:label "Intake-air component" .
+af:EngineControlComponent    a owl:Class ; rdfs:subClassOf af:EngineComponent ; rdfs:label "Engine-control component" .
+af:TransmissionComponent     a owl:Class ; rdfs:subClassOf af:PowertrainComponent ; rdfs:label "Transmission component" .
+af:ElectricalComponent       a owl:Class ; rdfs:subClassOf af:Component ; rdfs:label "Electrical component" .
+af:ChargingComponent         a owl:Class ; rdfs:subClassOf af:ElectricalComponent ; rdfs:label "Charging component" .
+af:StartingComponent         a owl:Class ; rdfs:subClassOf af:ElectricalComponent ; rdfs:label "Starting component" .
+af:BrakeComponent            a owl:Class ; rdfs:subClassOf af:Component ; rdfs:label "Brake component" .
+af:ABSComponent              a owl:Class ; rdfs:subClassOf af:BrakeComponent ; rdfs:label "ABS component" .
+af:SteeringComponent         a owl:Class ; rdfs:subClassOf af:Component ; rdfs:label "Steering component" .
+af:SuspensionComponent       a owl:Class ; rdfs:subClassOf af:Component ; rdfs:label "Suspension component" .
+af:AirBagComponent           a owl:Class ; rdfs:subClassOf af:Component ; rdfs:label "Air bag component" .
+
+af:FaultCode a owl:Class ; rdfs:label "Fault code (OBD-II DTC)" ; rdfs:comment "A diagnostic trouble code such as P0301."@en .
+af:Symptom   a owl:Class ; rdfs:label "Symptom" ; rdfs:comment "An observable problem reported by the driver or mechanic."@en .
+af:Cause     a owl:Class ; rdfs:label "Cause" ; rdfs:comment "A root cause that explains symptoms/fault codes."@en .
+af:Repair    a owl:Class ; rdfs:label "Repair" ; rdfs:comment "A repair action that fixes a cause."@en .
+af:Part      a owl:Class ; rdfs:label "Part" ; rdfs:comment "A purchasable replacement part (catalogue entry)."@en .
+
+af:Evidence  a owl:Class ; rdfs:label "Evidence" ; rdfs:comment "Anything that can support a claim (provenance)."@en .
+af:Complaint a owl:Class ; rdfs:subClassOf af:Evidence ; rdfs:label "Complaint" ; rdfs:comment "A consumer complaint record (NHTSA layout)."@en .
+af:Recall    a owl:Class ; rdfs:subClassOf af:Evidence ; rdfs:label "Recall" ; rdfs:comment "A manufacturer safety recall campaign."@en .
+af:Source    a owl:Class ; rdfs:subClassOf af:Evidence ; rdfs:label "Data source" ; rdfs:comment "A dataset or document the data came from."@en .
+
+# Defined (inferred) classes -> classification by reasoner
+af:EngineAffectedVehicle a owl:Class ;
+    rdfs:label "Vehicle with an engine-system problem" ;
+    owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( af:Vehicle
+        [ a owl:Restriction ; owl:onProperty af:hasSystemProblem ; owl:hasValue afr:System_Engine ] ) ] .
+af:BrakeAffectedVehicle a owl:Class ;
+    rdfs:label "Vehicle with a brake-system problem" ;
+    owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( af:Vehicle
+        [ a owl:Restriction ; owl:onProperty af:hasSystemProblem ; owl:hasValue afr:System_BrakeSystem ] ) ] .
+af:FireRelatedComplaint a owl:Class ;
+    rdfs:label "Fire-related complaint" ;
+    owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( af:Complaint
+        [ a owl:Restriction ; owl:onProperty af:hasFire ; owl:hasValue "true"^^xsd:boolean ] ) ] .
+
+# Disjointness constraints (consistency checking)
+[ a owl:AllDisjointClasses ; owl:members ( af:Make af:VehicleModel af:Vehicle af:VehicleElement af:FaultCode af:Symptom af:Cause af:Repair af:Part af:Evidence ) ] .
+af:VehicleSystem owl:disjointWith af:Component .
+af:Complaint owl:disjointWith af:Recall , af:Source .
+
+###########################################################################
+# OBJECT PROPERTIES
+###########################################################################
+af:hasMake a owl:ObjectProperty , owl:FunctionalProperty ; rdfs:domain af:VehicleModel ; rdfs:range af:Make ; rdfs:label "has make" .
+af:ofModel a owl:ObjectProperty , owl:FunctionalProperty ; rdfs:domain af:Vehicle ; rdfs:range af:VehicleModel ; rdfs:label "of model" .
+
+# Part-whole (rdfs:subPropertyOf + owl:TransitiveProperty)
+af:isPartOf       a owl:ObjectProperty , owl:TransitiveProperty ; rdfs:domain af:VehicleElement ; rdfs:range af:VehicleSystem ;
+                  rdfs:label "is part of (transitive)" .
+af:isDirectPartOf a owl:ObjectProperty ; rdfs:subPropertyOf af:isPartOf ; rdfs:domain af:VehicleElement ; rdfs:range af:VehicleSystem ;
+                  rdfs:label "is direct part of" .
+
+# Fault knowledge
+af:exhibitsFaultCode a owl:ObjectProperty ; rdfs:domain af:Vehicle ; rdfs:range af:FaultCode ; rdfs:label "exhibits fault code" .
+af:hasPossibleCause  a owl:ObjectProperty ; rdfs:domain af:FaultCode ; rdfs:range af:Cause ; rdfs:label "has possible cause" .
+af:isPossibleCauseOf a owl:ObjectProperty ; owl:inverseOf af:hasPossibleCause ; rdfs:label "is possible cause of" .
+af:manifestsAs       a owl:ObjectProperty ; rdfs:domain af:FaultCode ; rdfs:range af:Symptom ; rdfs:label "manifests as" .
+af:producesSymptom   a owl:ObjectProperty ; rdfs:domain af:Cause ; rdfs:range af:Symptom ; rdfs:label "produces symptom" .
+af:involvesComponent a owl:ObjectProperty ; rdfs:domain af:Cause ; rdfs:range af:Component ; rdfs:label "involves component" .
+af:isFixedBy         a owl:ObjectProperty ; rdfs:domain af:Cause ; rdfs:range af:Repair ; rdfs:label "is fixed by" .
+af:fixesCause        a owl:ObjectProperty ; owl:inverseOf af:isFixedBy ; rdfs:label "fixes cause" .
+af:requiresPart      a owl:ObjectProperty ; rdfs:domain af:Repair ; rdfs:range af:Part ; rdfs:label "requires part" .
+af:replacesComponent a owl:ObjectProperty ; rdfs:domain af:Part ; rdfs:range af:Component ; rdfs:label "replaces component" .
+af:compatibleWithModel a owl:ObjectProperty ; rdfs:domain af:Part ; rdfs:range af:VehicleModel ; rdfs:label "compatible with model" .
+
+# Evidence / complaints / recalls
+af:aboutVehicle      a owl:ObjectProperty ; rdfs:domain af:Complaint ; rdfs:range af:Vehicle ; rdfs:label "about vehicle" .
+af:hasComplaint      a owl:ObjectProperty ; owl:inverseOf af:aboutVehicle ; rdfs:label "has complaint" .
+af:affectsComponent  a owl:ObjectProperty ; rdfs:domain af:Complaint ; rdfs:range af:Component ; rdfs:label "affects component" .
+af:reportsSymptom    a owl:ObjectProperty ; rdfs:domain af:Complaint ; rdfs:range af:Symptom ; rdfs:label "reports symptom" .
+af:recallsComponent  a owl:ObjectProperty ; rdfs:domain af:Recall ; rdfs:range af:Component ; rdfs:label "recalls component" .
+af:recallsSystem     a owl:ObjectProperty ; rdfs:domain af:Recall ; rdfs:range af:VehicleSystem ; rdfs:label "recalls system (asserted, or derived from the recalled component)" ;
+    owl:propertyChainAxiom ( af:recallsComponent af:isPartOf ) , ( af:recallsSystem af:isPartOf ) .
+af:appliesToVehicle  a owl:ObjectProperty ; rdfs:domain af:Recall ; rdfs:range af:Vehicle ; rdfs:label "applies to vehicle" .
+af:remediedBy        a owl:ObjectProperty ; rdfs:domain af:Recall ; rdfs:range af:Repair ; rdfs:label "remedied by" .
+af:fromSource        a owl:ObjectProperty ; rdfs:range af:Source ; rdfs:label "from source" .
+af:supportedBy       a owl:ObjectProperty ; rdfs:domain af:Cause ; rdfs:range af:Evidence ; rdfs:label "supported by" .
+af:supportedByComplaint a owl:ObjectProperty ; rdfs:subPropertyOf af:supportedBy ; rdfs:range af:Complaint ; rdfs:label "supported by complaint" .
+
+# Derived properties (reasoning-enabling: property chains + subPropertyOf)
+af:affectsSystem a owl:ObjectProperty ; rdfs:domain af:Complaint ; rdfs:range af:VehicleSystem ; rdfs:label "affects system (derived)" ;
+    owl:propertyChainAxiom ( af:affectsComponent af:isPartOf ) ,
+                          ( af:affectsSystem af:isPartOf ) .
+af:hasComponentProblem a owl:ObjectProperty ; rdfs:subPropertyOf af:hasProblemWith ; rdfs:domain af:Vehicle ; rdfs:range af:Component ;
+    rdfs:label "has component problem (derived)" ; owl:propertyChainAxiom ( af:hasComplaint af:affectsComponent ) .
+af:hasSystemProblem a owl:ObjectProperty ; rdfs:subPropertyOf af:hasProblemWith ; rdfs:domain af:Vehicle ; rdfs:range af:VehicleSystem ;
+    rdfs:label "has system problem (derived)" ; owl:propertyChainAxiom ( af:hasComplaint af:affectsSystem ) .
+af:hasProblemWith a owl:ObjectProperty ; rdfs:domain af:Vehicle ; rdfs:range af:VehicleElement ; rdfs:label "has problem with" .
+af:implicatesComponent a owl:ObjectProperty ; rdfs:domain af:FaultCode ; rdfs:range af:Component ; rdfs:label "implicates component (derived)" ;
+    owl:propertyChainAxiom ( af:hasPossibleCause af:involvesComponent ) .
+af:implicatesSystem a owl:ObjectProperty ; rdfs:domain af:FaultCode ; rdfs:range af:VehicleSystem ; rdfs:label "implicates system (derived)" ;
+    owl:propertyChainAxiom ( af:implicatesComponent af:isPartOf ) .
+
+###########################################################################
+# DATATYPE PROPERTIES
+###########################################################################
+af:dtcCode        a owl:DatatypeProperty , owl:FunctionalProperty ; rdfs:domain af:FaultCode ; rdfs:range xsd:string ; rdfs:label "DTC code" .
+af:description    a owl:DatatypeProperty ; rdfs:range xsd:string ; rdfs:label "description" .
+af:inSourceDataset a owl:DatatypeProperty ; rdfs:domain af:FaultCode ; rdfs:range xsd:boolean ; rdfs:label "present in GitHub OBD dataset" .
+af:modelYear      a owl:DatatypeProperty , owl:FunctionalProperty ; rdfs:domain af:Vehicle ; rdfs:range xsd:integer ; rdfs:label "model year" .
+af:complaintDate  a owl:DatatypeProperty ; rdfs:domain af:Complaint ; rdfs:range xsd:date ; rdfs:label "complaint date" .
+af:crashCount     a owl:DatatypeProperty ; rdfs:domain af:Complaint ; rdfs:range xsd:integer ; rdfs:label "crash count" .
+af:injuryCount    a owl:DatatypeProperty ; rdfs:domain af:Complaint ; rdfs:range xsd:integer ; rdfs:label "injury count" .
+af:hasFire        a owl:DatatypeProperty ; rdfs:domain af:Complaint ; rdfs:range xsd:boolean ; rdfs:label "fire reported" .
+af:mileage        a owl:DatatypeProperty ; rdfs:domain af:Complaint ; rdfs:range xsd:integer ; rdfs:label "mileage" .
+af:narrative      a owl:DatatypeProperty ; rdfs:domain af:Complaint ; rdfs:range xsd:string ; rdfs:label "narrative" .
+af:unitCostUSD    a owl:DatatypeProperty ; rdfs:domain af:Part ; rdfs:range xsd:decimal ; rdfs:label "unit cost (USD)" .
+af:laborHours     a owl:DatatypeProperty ; rdfs:domain af:Repair ; rdfs:range xsd:decimal ; rdfs:label "labour hours" .
+af:partSku        a owl:DatatypeProperty ; rdfs:domain af:Part ; rdfs:range xsd:string ; rdfs:label "part SKU" .
+af:isUniversalFit a owl:DatatypeProperty ; rdfs:domain af:Part ; rdfs:range xsd:boolean ; rdfs:label "universal fit" .
+af:dataOrigin     a owl:DatatypeProperty ; rdfs:range xsd:string ; rdfs:label "data origin (real / synthetic-sample / curated)" .
+
+###########################################################################
+# RESTRICTIONS / CONSTRAINTS (T-Box axioms)
+###########################################################################
+af:Repair  rdfs:subClassOf [ a owl:Restriction ; owl:onProperty af:requiresPart ; owl:someValuesFrom af:Part ] .
+af:Cause   rdfs:subClassOf [ a owl:Restriction ; owl:onProperty af:involvesComponent ; owl:someValuesFrom af:Component ] .
+af:Vehicle rdfs:subClassOf [ a owl:Restriction ; owl:onProperty af:ofModel ; owl:cardinality "1"^^xsd:nonNegativeInteger ] .
+af:VehicleModel rdfs:subClassOf [ a owl:Restriction ; owl:onProperty af:hasMake ; owl:cardinality "1"^^xsd:nonNegativeInteger ] .

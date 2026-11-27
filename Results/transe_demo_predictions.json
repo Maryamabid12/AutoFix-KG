@@ -1,0 +1,137 @@
+[
+  {
+    "head": "DTC_P0301",
+    "relation": "hasPossibleCause",
+    "expected": "Cause_WornSparkPlug",
+    "top_predictions": [
+      [
+        "Cause_WornSparkPlug",
+        5.750614166259766
+      ],
+      [
+        "Cause_FailedIgnitionCoil",
+        5.950022220611572
+      ],
+      [
+        "Cause_VacuumLeak",
+        6.04743766784668
+      ],
+      [
+        "Cause_CloggedFuelInjector",
+        6.246995449066162
+      ],
+      [
+        "Cause_FailedO2Sensor",
+        7.198204040527344
+      ]
+    ]
+  },
+  {
+    "head": "Cause_WornSparkPlug",
+    "relation": "isFixedBy",
+    "expected": "Repair_ReplaceSparkPlugs",
+    "top_predictions": [
+      [
+        "Repair_CleanFuelInjectors",
+        6.909522533416748
+      ],
+      [
+        "Repair_ReplaceSparkPlugs",
+        7.457491874694824
+      ],
+      [
+        "Cause_WornSparkPlug",
+        7.762221813201904
+      ],
+      [
+        "Repair_CleanMAFSensor",
+        7.864624500274658
+      ],
+      [
+        "Repair_CleanEGRValve",
+        8.03613567352295
+      ]
+    ]
+  },
+  {
+    "head": "Repair_ReplaceSparkPlugs",
+    "relation": "requiresPart",
+    "expected": "Part_SparkPlug_HON",
+    "top_predictions": [
+      [
+        "Part_SparkPlug_HON",
+        6.134219169616699
+      ],
+      [
+        "Part_SparkPlug_CHE",
+        6.9930338859558105
+      ],
+      [
+        "Part_SparkPlug_TOY",
+        7.111658096313477
+      ],
+      [
+        "Part_SparkPlug_NIS",
+        7.138904094696045
+      ],
+      [
+        "Part_SparkPlug_FOR",
+        7.248164176940918
+      ]
+    ]
+  },
+  {
+    "head": "DTC_P0420",
+    "relation": "hasPossibleCause",
+    "expected": "Cause_DegradedCatalyst",
+    "top_predictions": [
+      [
+        "Cause_FailedO2Sensor",
+        6.716495990753174
+      ],
+      [
+        "Cause_DegradedCatalyst",
+        6.733015060424805
+      ],
+      [
+        "Cause_FailedCamSensor",
+        7.700109958648682
+      ],
+      [
+        "Cause_VacuumLeak",
+        7.838418006896973
+      ],
+      [
+        "Cause_StuckEGRValve",
+        7.998008728027344
+      ]
+    ]
+  },
+  {
+    "head": "Symptom_EngineShaking",
+    "relation": "manifestsAs",
+    "expected": "DTC_P0301",
+    "top_predictions": [
+      [
+        "Symptom_EngineShaking",
+        10.161445617675781
+      ],
+      [
+        "Symptom_EngineMisfire",
+        10.520816802978516
+      ],
+      [
+        "Symptom_CheckEngineLight",
+        11.335477828979492
+      ],
+      [
+        "Symptom_EngineStalling",
+        11.40677547454834
+      ],
+      [
+        "Symptom_HardStart",
+        11.594182968139648
+      ]
+    ]
+  }
+]

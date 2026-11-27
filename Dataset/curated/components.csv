@@ -1,0 +1,42 @@
+component_id,label,system_id
+IgnitionCoil,Ignition Coil,IgnitionSystem
+SparkPlug,Spark Plug,IgnitionSystem
+FuelInjector,Fuel Injector,FuelSystem
+FuelPump,Fuel Pump,FuelSystem
+FuelFilter,Fuel Filter,FuelSystem
+Thermostat,Thermostat,CoolingSystem
+WaterPump,Water Pump,CoolingSystem
+Radiator,Radiator,CoolingSystem
+CoolingFan,Cooling Fan,CoolingSystem
+CoolantTemperatureSensor,Coolant Temperature Sensor,CoolingSystem
+OilPump,Oil Pump,LubricationSystem
+OilPressureSensor,Oil Pressure Sensor,LubricationSystem
+OxygenSensor,Oxygen (O2) Sensor,EmissionControlSystem
+CatalyticConverter,Catalytic Converter,EmissionControlSystem
+EGRValve,EGR Valve,EmissionControlSystem
+GasCap,Fuel Filler Cap,EmissionControlSystem
+EvapPurgeValve,EVAP Purge Valve,EmissionControlSystem
+MassAirFlowSensor,Mass Air Flow Sensor,IntakeAirSystem
+VacuumHose,Vacuum Hose,IntakeAirSystem
+CrankshaftPositionSensor,Crankshaft Position Sensor,EngineControlSystem
+CamshaftPositionSensor,Camshaft Position Sensor,EngineControlSystem
+EngineControlModule,Engine Control Module (ECM),EngineControlSystem
+TransmissionControlModule,Transmission Control Module,Transmission
+TorqueConverter,Torque Converter,Transmission
+InputSpeedSensor,Input Speed Sensor,Transmission
+ShiftSolenoid,Shift Solenoid,Transmission
+Alternator,Alternator,ChargingSystem
+Battery,Battery,ElectricalSystem
+StarterMotor,Starter Motor,StartingSystem
+StarterRelay,Starter Relay,StartingSystem
+BrakePad,Brake Pad,BrakeSystem
+BrakeRotor,Brake Rotor,BrakeSystem
+BrakeCaliper,Brake Caliper,BrakeSystem
+WheelSpeedSensor,Wheel Speed Sensor,ABSSystem
+ABSControlModule,ABS Control Module,ABSSystem
+PowerSteeringPump,Power Steering Pump,SteeringSystem
+SteeringRack,Steering Rack,SteeringSystem
+TieRodEnd,Tie Rod End,SteeringSystem
+StrutAssembly,Strut Assembly,SuspensionSystem
+ClockSpring,Clock Spring,AirBagSystem
+AirbagModule,Air Bag Module,AirBagSystem

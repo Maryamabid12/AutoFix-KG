@@ -1,0 +1,16 @@
+repair,part,sku
+Replace fuel injector,Fuel injector - Chevrolet,AF-INJ-CHE
+Replace fuel injector,Fuel injector - Ford,AF-INJ-FOR
+Replace fuel injector,Fuel injector - Hyundai,AF-INJ-HYU
+Replace fuel injector,Fuel injector - Nissan,AF-INJ-NIS
+Replace fuel injector,Fuel injector - Toyota,AF-INJ-TOY
+Replace ignition coil,Ignition coil - Chevrolet,AF-IGC-CHE
+Replace ignition coil,Ignition coil - Ford,AF-IGC-FOR
+Replace ignition coil,Ignition coil - Hyundai,AF-IGC-HYU
+Replace ignition coil,Ignition coil - Nissan,AF-IGC-NIS
+Replace ignition coil,Ignition coil - Toyota,AF-IGC-TOY
+Replace spark plugs,Spark plug set - Chevrolet,AF-SPK-CHE
+Replace spark plugs,Spark plug set - Ford,AF-SPK-FOR
+Replace spark plugs,Spark plug set - Hyundai,AF-SPK-HYU
+Replace spark plugs,Spark plug set - Nissan,AF-SPK-NIS
+Replace spark plugs,Spark plug set - Toyota,AF-SPK-TOY

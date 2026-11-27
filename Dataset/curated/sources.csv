@@ -1,0 +1,5 @@
+source_id,label,kind,url,note
+OBD_GitHub,OBD-II trouble code list (mytrile/obd-trouble-codes),dataset,https://github.com/mytrile/obd-trouble-codes,Real third-party dataset; descriptions audited and corrected for the codes used.
+NHTSA_Complaints_Sample,NHTSA-style complaints (SAMPLE),dataset,https://www.nhtsa.gov/nhtsa-datasets-and-apis,Synthetic records in NHTSA layout; replace with real data via Dataset/fetch_nhtsa.py.
+NHTSA_Recalls_Sample,NHTSA-style recalls (SAMPLE),dataset,https://www.nhtsa.gov/nhtsa-datasets-and-apis,Synthetic records in NHTSA layout; replace with real data via Dataset/fetch_nhtsa.py.
+Curated_Repair_Knowledge,Team-curated symptom-cause-repair mappings,manual,,Compiled by the team from general public repair knowledge; cite specific guides in the report.

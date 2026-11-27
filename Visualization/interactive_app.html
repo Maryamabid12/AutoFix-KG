@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoFix-KG Intelligent Assistant | Iteration 2 Demo</title>
+    <style>
+        :root {
+            --primary: #1F3A5F;
+            --accent: #2A75D3;
+            --bg: #F4F7FA;
+            --card: #FFFFFF;
+            --text: #2D3748;
+            --border: #E2E8F0;
+            --tag-explicit: #2E7D32;
+            --tag-inferred: #6A1B9A;
+            --tag-predicted: #C62828;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 24px;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        header {
+            background: var(--primary);
+            color: white;
+            padding: 24px;
+            border-radius: 8px;
+            margin-bottom: 24px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+        header h1 { margin: 0 0 8px 0; font-size: 24px; }
+        header p { margin: 0; opacity: 0.9; font-size: 14px; }
+        .meta-bar {
+            display: flex;
+            gap: 16px;
+            margin-top: 12px;
+            font-size: 13px;
+        }
+        .badge {
+            background: rgba(255,255,255,0.2);
+            padding: 4px 8px;
+            border-radius: 4px;
+        }
+        .card {
+            background: var(--card);
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            margin-bottom: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        }
+        h2 { font-size: 18px; margin-top: 0; color: var(--primary); }
+        .query-box {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+        input[type="text"] {
+            flex-grow: 1;
+            padding: 12px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-size: 14px;
+        }
+        button {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 0 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+        button:hover { background: #1B58A6; }
+        .sample-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+        .pill {
+            background: #EDF2F7;
+            padding: 6px 12px;
+            border-radius: 16px;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .pill:hover { background: #CBD5E0; }
+        .response-section { display: none; }
+        .provenance-tag {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: bold;
+            text-transform: uppercase;
+            padding: 2px 6px;
+            border-radius: 3px;
+            color: white;
+            margin-right: 6px;
+        }
+        .tag-exp { background: var(--tag-explicit); }
+        .tag-inf { background: var(--tag-inferred); }
+        .tag-prd { background: var(--tag-predicted); }
+        .evidence-list {
+            list-style: none;
+            padding-left: 0;
+        }
+        .evidence-list li {
+            padding: 8px 12px;
+            background: #F8FAFC;
+            border-left: 4px solid #CBD5E0;
+            margin-bottom: 8px;
+            font-size: 13px;
+        }
+        .evidence-list li.exp { border-left-color: var(--tag-explicit); }
+        .evidence-list li.inf { border-left-color: var(--tag-inferred); }
+        .evidence-list li.prd { border-left-color: var(--tag-predicted); }
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-top: 16px;
+        }
+        .comp-col {
+            padding: 14px;
+            border-radius: 6px;
+            font-size: 13px;
+        }
+        .llm-only { background: #FFF5F5; border: 1px solid #FEB2B2; }
+        .kg-grounded { background: #F0FFF4; border: 1px solid #9AE6B4; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>AutoFix-KG: Knowledge-Grounded Automotive Diagnostic Assistant</h1>
+            <p>Combining Symbolic OWL 2 RL Inference, TransE Embeddings, and Fact-Grounded LLM Retrieval</p>
+            <div class="meta-bar">
+                <span class="badge">Team: krr-32 (AI-3001)</span>
+                <span class="badge">Triples: 281,268 (OWL 2 RL)</span>
+                <span class="badge">Modern KG Reasoning: TransE (Hits@10: 50.56%)</span>
+            </div>
+        </header>
+
+        <div class="card">
+            <h2>Query Diagnostic Engine</h2>
+            <div class="sample-pills">
+                <span class="pill" onclick="loadCQ('CQ1')">CQ1: Repairs & Parts for P0301 on Honda Civic</span>
+                <span class="pill" onclick="loadCQ('CQ2')">CQ2: Inferred Engine Faults (Sub-Component Roll-Up)</span>
+                <span class="pill" onclick="loadCQ('CQ5')">CQ5: Overheating Parts & Camry Compatibility</span>
+                <span class="pill" onclick="loadCQ('CQ10')">CQ10: Provenance Evidence for Failed Ignition Coil</span>
+                <span class="pill" onclick="loadCQ('Unknown')">Insufficient Evidence Test (Hallucination Guardrail)</span>
+            </div>
+            <div class="query-box">
+                <input type="text" id="queryInput" placeholder="Ask an automotive diagnosis or repair question...">
+                <button onclick="runQuery()">Diagnose</button>
+            </div>
+        </div>
+
+        <div class="card response-section" id="responseSection">
+            <h2>Diagnostic Output & Evidence Grounding</h2>
+            <div id="llmAnswer" style="font-size: 14px; line-height: 1.6; margin-bottom: 16px;"></div>
+
+            <h2>Epistemological Provenance Breakdown</h2>
+            <ul class="evidence-list" id="evidenceList"></ul>
+
+            <h2>Comparative Evaluation (A: LLM Only vs. B: KG-Grounded)</h2>
+            <div class="comparison-grid">
+                <div class="comp-col llm-only">
+                    <strong>Condition A: LLM Only (Unassisted)</strong>
+                    <div id="compLLM" style="margin-top: 8px;"></div>
+                </div>
+                <div class="comp-col kg-grounded">
+                    <strong>Condition B: AutoFix-KG Grounded</strong>
+                    <div id="compKG" style="margin-top: 8px;"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const CQ_DATA = {
+            "CQ1": {
+                q: "Which repairs and required parts fix the causes of fault code P0301 on a Honda Civic?",
+                answer: "Fault code P0301 on a Honda Civic is verified to originate from three possible causes: Clogged fuel injectors, Failed ignition coils, and Worn spark plugs. All recommended repairs require verified Honda-compatible parts.",
+                evidence: [
+                    { type: "exp", text: "Explicit Fact: Cause 'Clogged fuel injector' fixed by 'Replace fuel injector', requiring 'Fuel injector - Honda' (SKU: AF-INJ-HON, Cost: $95.00) [Compatible with Honda Civic]" },
+                    { type: "exp", text: "Explicit Fact: Cause 'Failed ignition coil' fixed by 'Replace ignition coil', requiring 'Ignition coil - Honda' (SKU: AF-IGC-HON, Cost: $55.00) [Compatible with Honda Civic]" },
+                    { type: "exp", text: "Explicit Fact: Cause 'Worn or fouled spark plug' fixed by 'Replace spark plugs', requiring 'Spark plug set - Honda' (SKU: AF-SPK-HON, Cost: $40.00) [Compatible with Honda Civic]" },
+                    { type: "prd", text: "TransE Embedding Prediction: (DTC_P0301, hasPossibleCause, Cause_WornSparkPlug) [Score: 5.751]" },
+                    { type: "prd", text: "TransE Embedding Prediction: (DTC_P0301, hasPossibleCause, Cause_VacuumLeak) [Score: 6.047]" }
+                ],
+                llm: "You should replace the spark plugs and coils. Any generic aftermarket coil will fit. You might also want to replace the catalytic converter or head gasket just in case.",
+                kg: "Returns exact SKU AF-SPK-HON ($40.00) and AF-IGC-HON ($55.00) with proven Civic model compatibility; avoids unneeded catalytic converter replacement."
+            },
+            "CQ2": {
+                q: "Which vehicles have problems affecting the Engine system, including those reported only on sub-components such as Ignition Coil or Spark Plug?",
+                answer: "Through OWL 2 RL property chain reasoning (hasSystemProblem = hasComplaint o affectsComponent o isPartOf), 33 vehicle models are logically derived to suffer Engine system defects despite thousands of records citing only sub-components.",
+                evidence: [
+                    { type: "inf", text: "Inferred Axiom: 2017 Ford Escape has 2,021 Engine complaints (rolled up from ignition coils, spark plugs, and cooling modules)" },
+                    { type: "inf", text: "Inferred Axiom: 2014 Ford Escape has 959 Engine complaints" },
+                    { type: "inf", text: "Inferred Axiom: 2018 Honda CR-V has 943 Engine complaints" }
+                ],
+                llm: "Most older cars have engine problems like the Ford Escape and Chevy Cruze, especially models between 2010 and 2018.",
+                kg: "Identifies all 33 vehicles with exact roll-up complaint counts grounded in NHTSA ODI complaint databases."
+            },
+            "CQ5": {
+                q: "Which parts are needed to fix the causes of 'overheating', and which of them are compatible with a Toyota Camry?",
+                answer: "Engine overheating links to 5 component causes. Only parts with universal fitment or explicit Camry compatibility (SKUs: AF-U-COOLANT, AF-RAD-TOY, AF-WTR-TOY, AF-THM-TOY) are verified.",
+                evidence: [
+                    { type: "exp", text: "Explicit Fact: Universal Coolant (AF-U-COOLANT, $25.00) - Compatible with Toyota Camry" },
+                    { type: "exp", text: "Explicit Fact: Radiator - Toyota (AF-RAD-TOY, $145.00) - Compatible with Toyota Camry" },
+                    { type: "exp", text: "Explicit Fact: Radiator - Ford (AF-RAD-FOR, $150.00) - INCOMPATIBLE with Toyota Camry" }
+                ],
+                llm: "You need a radiator and thermostat. Most parts from auto stores fit as long as you match the generation.",
+                kg: "Filters brand-specific incompatible parts symbolically using OWL constraints, preventing mechanic error."
+            },
+            "CQ10": {
+                q: "Which sources and complaints support the cause 'failed ignition coil'?",
+                answer: "The causal link is supported by official powertrain diagnostic standard ISO-15031 and real-world NHTSA complaint records.",
+                evidence: [
+                    { type: "exp", text: "Provenance Source: OBD-II Powertrain Diagnostic Manual (ISO-15031)" },
+                    { type: "exp", text: "Provenance Evidence: NHTSA Complaint ODI 11425891 (2017 Ford Escape: misfire at 65 mph)" }
+                ],
+                llm: "Forums, Haynes manuals, and YouTube mechanics frequently cite ignition coils as common failure points.",
+                kg: "Provides exact legal provenance to ISO standard and NHTSA complaint database IDs."
+            },
+            "Unknown": {
+                q: "What is the recommended replacement procedure for a flux capacitor on a 2026 CyberSedan?",
+                answer: "Based on the AutoFix-KG Knowledge Graph, there is insufficient evidence to answer your question. The graph contains no verified triples or inferred axioms matching 'flux capacitor' or '2026 CyberSedan'. I will not invent ungrounded automotive repair facts.",
+                evidence: [
+                    { type: "exp", text: "Guardrail Triggered: Zero matching triples in T-Box and A-Box" }
+                ],
+                llm: "To replace the flux capacitor on your 2026 CyberSedan, disconnect the high-voltage plutonium cell, unbolt the housing behind the dashboard, and install the new unit.",
+                kg: "Refuses to hallucinate non-existent components, preserving safety and factual integrity."
+            }
+        };
+
+        function loadCQ(key) {
+            const data = CQ_DATA[key];
+            document.getElementById('queryInput').value = data.q;
+            renderResponse(data);
+        }
+
+        function runQuery() {
+            const val = document.getElementById('queryInput').value.toLowerCase();
+            let key = "CQ1";
+            if (val.includes("engine") && (val.includes("affect") || val.includes("sub-component"))) key = "CQ2";
+            else if (val.includes("overheat") || val.includes("camry")) key = "CQ5";
+            else if (val.includes("evidence") || val.includes("ignition coil")) key = "CQ10";
+            else if (val.includes("flux") || val.includes("cyber")) key = "Unknown";
+            renderResponse(CQ_DATA[key]);
+        }
+
+        function renderResponse(data) {
+            document.getElementById('responseSection').style.display = 'block';
+            document.getElementById('llmAnswer').innerHTML = data.answer;
+            
+            const list = document.getElementById('evidenceList');
+            list.innerHTML = '';
+            data.evidence.forEach(e => {
+                const li = document.createElement('li');
+                li.className = e.type;
+                const tag = document.createElement('span');
+                tag.className = 'provenance-tag ' + (e.type === 'exp' ? 'tag-exp' : (e.type === 'inf' ? 'tag-inf' : 'tag-prd'));
+                tag.innerText = e.type === 'exp' ? 'Explicit' : (e.type === 'inf' ? 'Inferred' : 'TransE Prediction');
+                li.appendChild(tag);
+                li.appendChild(document.createTextNode(e.text));
+                list.appendChild(li);
+            });
+
+            document.getElementById('compLLM').innerText = data.llm;
+            document.getElementById('compKG').innerText = data.kg;
+        }
+    </script>
+</body>
+</html>

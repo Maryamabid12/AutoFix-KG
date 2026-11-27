@@ -1,0 +1,678 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rdf:RDF
+   xmlns:dct="http://purl.org/dc/terms/"
+   xmlns:owl="http://www.w3.org/2002/07/owl#"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+>
+  <rdf:Description rdf:about="http://autofix-kg.org/ontology#TransmissionComponent">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://autofix-kg.org/ontology#PowertrainComponent"/>
+    <rdfs:label>Transmission component</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://autofix-kg.org/ontology#dtcCode">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:domain rdf:resource="http://autofix-kg.org/ontology#FaultCode"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label>DTC code</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://autofix-kg.org/ontology#SteeringComponent">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://autofix-kg.org/ontology#Component"/>
+    <rdfs:label>Steering component</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n2e269f6d5e0340378ffe04ff5e92dbc2b16">
+    <rdf:first rdf:resource="http://autofix-kg.org/ontology#Vehicle"/>
+    <rdf:rest rdf:nodeID="n2e269f6d5e0340378ffe04ff5e92dbc2b17"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://autofix-kg.org/ontology#isFixedBy">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="http://autofix-kg.org/ontology#Cause"/>
+    <rdfs:range rdf:resource="http://autofix-kg.org/ontology#Repair"/>
+    <rdfs:label>is fixed by</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://autofix-kg.org/ontology#inSourceDataset">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="http://autofix-kg.org/ontology#FaultCode"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#boolean"/>
+    <rdfs:label>present in GitHub OBD dataset</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n2e269f6d5e0340378ffe04ff5e92dbc2b30">
+    <rdf:first rdf:resource="http://autofix-kg.org/ontology#affectsSystem"/>
+    <rdf:rest rdf:nodeID="n2e269f6d5e0340378ffe04ff5e92dbc2b31"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://autofix-kg.org/ontology#hasComponentProblem">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:subPropertyOf rdf:resource="http://autofix-kg.org/ontology#hasProblemWith"/>
+    <rdfs:domain rdf:resource="http://autofix-kg.org/ontology#Vehicle"/>
+    <rdfs:range rdf:resource="http://autofix-kg.org/ontology#Component"/>
+    <rdfs:label>has component problem (derived)</rdfs:label>
+    <owl:propertyChainAxiom rdf:nodeID="n2e269f6d5e0340378ffe04ff5e92dbc2b32"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://autofix-kg.org/ontology#recallsSystem">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="http://autofix-kg.org/ontology#Recall"/>
+    <rdfs:range rdf:resource="http://autofix-kg.org/ontology#VehicleSystem"/>
+    <rdfs:label>recalls system (asserted, or derived from the recalled component)</rdfs:label>
+    <owl:propertyChainAxiom rdf:nodeID="n2e269f6d5e0340378ffe04ff5e92dbc2b24"/>
+    <owl:propertyChainAxiom rdf:nodeID="n2e269f6d5e0340378ffe04ff5e92dbc2b26"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://autofix-kg.org/ontology#reportsSymptom">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="http://autofix-kg.org/ontology#Complaint"/>
+    <rdfs:range rdf:resource="http://autofix-kg.org/ontology#Symptom"/>
+    <rdfs:label>reports symptom</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://autofix-kg.org/ontology#VehicleElement">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Vehicle element</rdfs:label>
+    <rdfs:comment xml:lang="en">Anything that can be part of something else in a vehicle: a system or a component.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://autofix-kg.org/ontology#FuelComponent">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://autofix-kg.org/ontology#EngineComponent"/>
+    <rdfs:label>Fuel component</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://autofix-kg.org/ontology#LubricationComponent">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://autofix-kg.org/ontology#EngineComponent"/>
+    <rdfs:label>Lubrication component</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://autofix-kg.org/ontology#ABSComponent">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://autofix-kg.org/ontology#BrakeComponent"/>
+    <rdfs:label>ABS component</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n2e269f6d5e0340378ffe04ff5e92dbc2b27">
+    <rdf:first rdf:resource="http://autofix-kg.org/ontology#isPartOf"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://autofix-kg.org/ontology#ElectricalComponent">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://autofix-kg.org/ontology#Component"/>
+    <rdfs:label>Electrical component</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://autofix-kg.org/ontology#hasPossibleCause">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="http://autofix-kg.org/ontology#FaultCode"/>
+    <rdfs:range rdf:resource="http://autofix-kg.org/ontology#Cause"/>
+    <rdfs:label>has possible cause</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://autofix-kg.org/ontology#supportedBy">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="http://autofix-kg.org/ontology#Cause"/>
+    <rdfs:range rdf:resource="http://autofix-kg.org/ontology#Evidence"/>
+    <rdfs:label>supported by</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://autofix-kg.org/ontology#description">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label>description</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n2e269f6d5e0340378ffe04ff5e92dbc2b19">
+    <rdf:first rdf:resource="http://autofix-kg.org/ontology#Symptom"/>
+    <rdf:rest rdf:nodeID="n2e269f6d5e0340378ffe04ff5e92dbc2b20"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://autofix-kg.org/ontology#partSku">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="http://autofix-kg.org/ontology#Part"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label>part SKU</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://autofix-kg.org/ontology#producesSymptom">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="http://autofix-kg.org/ontology#Cause"/>
+    <rdfs:range rdf:resource="http://autofix-kg.org/ontology#Symptom"/>
+    <rdfs:label>produces symptom</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n2e269f6d5e0340378ffe04ff5e92dbc2b4">
+    <rdf:first rdf:nodeID="n2e269f6d5e0340378ffe04ff5e92dbc2b2"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n2e269f6d5e0340378ffe04ff5e92dbc2b32">
+    <rdf:first rdf:resource="http://autofix-kg.org/ontology#hasComplaint"/>
+    <rdf:rest rdf:nodeID="n2e269f6d5e0340378ffe04ff5e92dbc2b33"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://autofix-kg.org/ontology#Vehicle">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Vehicle (model year)</rdfs:label>
+    <rdfs:comment xml:lang="en">A specific model-year, e.g. 2015 Honda Civic.</rdfs:comment>
+    <rdfs:subClassOf rdf:nodeID="n2e269f6d5e0340378ffe04ff5e92dbc2b42"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n2e269f6d5e0340378ffe04ff5e92dbc2b6">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://autofix-kg.org/ontology#hasSystemProblem"/>
+    <owl:hasValue rdf:resource="http://autofix-kg.org/resource/System_BrakeSystem"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://autofix-kg.org/ontology">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Ontology"/>
+    <dct:title xml:lang="en">AutoFix-KG Ontology</dct:title>
+    <dct:description xml:lang="en">T-Box for car fault diagnosis and repair recommendation: Vehicle -&gt; System -&gt; Component -&gt; FaultCode -&gt; Symptom -&gt; Cause -&gt; Repair -&gt; Part, with complaints/recalls as evidence.</dct:description>
+    <dct:creator>Group KRR-32 (Maryam Abid, Shadab Ahad, Aftab Ahmad)</dct:creator>
+    <owl:versionInfo>Iteration 1</owl:versionInfo>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://autofix-kg.org/ontology#Component">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://autofix-kg.org/ontology#VehicleElement"/>
+    <rdfs:label>Component</rdfs:label>
+    <rdfs:comment xml:lang="en">A physical, replaceable element, e.g. Ignition Coil.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n2e269f6d5e0340378ffe04ff5e92dbc2b17">
+    <rdf:first rdf:resource="http://autofix-kg.org/ontology#VehicleElement"/>
+    <rdf:rest rdf:nodeID="n2e269f6d5e0340378ffe04ff5e92dbc2b18"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://autofix-kg.org/ontology#Complaint">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://autofix-kg.org/ontology#Evidence"/>
+    <rdfs:label>Complaint</rdfs:label>
+    <rdfs:comment xml:lang="en">A consumer complaint record (NHTSA layout).</rdfs:comment>
+    <owl:disjointWith rdf:resource="http://autofix-kg.org/ontology#Recall"/>
+    <owl:disjointWith rdf:resource="http://autofix-kg.org/ontology#Source"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://autofix-kg.org/ontology#implicatesComponent">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="http://autofix-kg.org/ontology#FaultCode"/>
+    <rdfs:range rdf:resource="http://autofix-kg.org/ontology#Component"/>
+    <rdfs:label>implicates component (derived)</rdfs:label>
+    <owl:propertyChainAxiom rdf:nodeID="n2e269f6d5e0340378ffe04ff5e92dbc2b36"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://autofix-kg.org/ontology#Repair">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Repair</rdfs:label>
+    <rdfs:comment xml:lang="en">A repair action that fixes a cause.</rdfs:comment>
+    <rdfs:subClassOf rdf:nodeID="n2e269f6d5e0340378ffe04ff5e92dbc2b40"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://autofix-kg.org/ontology#isPartOf">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#TransitiveProperty"/>
+    <rdfs:domain rdf:resource="http://autofix-kg.org/ontology#VehicleElement"/>
+    <rdfs:range rdf:resource="http://autofix-kg.org/ontology#VehicleSystem"/>
+    <rdfs:label>is part of (transitive)</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://autofix-kg.org/ontology#hasSystemProblem">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:subPropertyOf rdf:resource="http://autofix-kg.org/ontology#hasProblemWith"/>
+    <rdfs:domain rdf:resource="http://autofix-kg.org/ontology#Vehicle"/>
+    <rdfs:range rdf:resource="http://autofix-kg.org/ontology#VehicleSystem"/>
+    <rdfs:label>has system problem (derived)</rdfs:label>
+    <owl:propertyChainAxiom rdf:nodeID="n2e269f6d5e0340378ffe04ff5e92dbc2b34"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://autofix-kg.org/ontology#complaintDate">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="http://autofix-kg.org/ontology#Complaint"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#date"/>
+    <rdfs:label>complaint date</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://autofix-kg.org/ontology#manifestsAs">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="http://autofix-kg.org/ontology#FaultCode"/>
+    <rdfs:range rdf:resource="http://autofix-kg.org/ontology#Symptom"/>
+    <rdfs:label>manifests as</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n2e269f6d5e0340378ffe04ff5e92dbc2b36">
+    <rdf:first rdf:resource="http://autofix-kg.org/ontology#hasPossibleCause"/>
+    <rdf:rest rdf:nodeID="n2e269f6d5e0340378ffe04ff5e92dbc2b37"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://autofix-kg.org/ontology#recallsComponent">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="http://autofix-kg.org/ontology#Recall"/>
+    <rdfs:range rdf:resource="http://autofix-kg.org/ontology#Component"/>
+    <rdfs:label>recalls component</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://autofix-kg.org/ontology#Recall">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://autofix-kg.org/ontology#Evidence"/>
+    <rdfs:label>Recall</rdfs:label>
+    <rdfs:comment xml:lang="en">A manufacturer safety recall campaign.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://autofix-kg.org/ontology#Symptom">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Symptom</rdfs:label>
+    <rdfs:comment xml:lang="en">An observable problem reported by the driver or mechanic.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://autofix-kg.org/ontology#BrakeComponent">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://autofix-kg.org/ontology#Component"/>
+    <rdfs:label>Brake component</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://autofix-kg.org/ontology#modelYear">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:domain rdf:resource="http://autofix-kg.org/ontology#Vehicle"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    <rdfs:label>model year</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://autofix-kg.org/ontology#affectsComponent">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="http://autofix-kg.org/ontology#Complaint"/>
+    <rdfs:range rdf:resource="http://autofix-kg.org/ontology#Component"/>
+    <rdfs:label>affects component</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://autofix-kg.org/ontology#mileage">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="http://autofix-kg.org/ontology#Complaint"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    <rdfs:label>mileage</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://autofix-kg.org/ontology#crashCount">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="http://autofix-kg.org/ontology#Complaint"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    <rdfs:label>crash count</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://autofix-kg.org/ontology#laborHours">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="http://autofix-kg.org/ontology#Repair"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    <rdfs:label>labour hours</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n2e269f6d5e0340378ffe04ff5e92dbc2b29">
+    <rdf:first rdf:resource="http://autofix-kg.org/ontology#isPartOf"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://autofix-kg.org/ontology#implicatesSystem">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="http://autofix-kg.org/ontology#FaultCode"/>
+    <rdfs:range rdf:resource="http://autofix-kg.org/ontology#VehicleSystem"/>
+    <rdfs:label>implicates system (derived)</rdfs:label>
+    <owl:propertyChainAxiom rdf:nodeID="n2e269f6d5e0340378ffe04ff5e92dbc2b38"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n2e269f6d5e0340378ffe04ff5e92dbc2b43">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://autofix-kg.org/ontology#hasMake"/>
+    <owl:cardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:cardinality>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n2e269f6d5e0340378ffe04ff5e92dbc2b8">
+    <rdf:first rdf:nodeID="n2e269f6d5e0340378ffe04ff5e92dbc2b6"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n2e269f6d5e0340378ffe04ff5e92dbc2b7">
+    <rdf:first rdf:resource="http://autofix-kg.org/ontology#Vehicle"/>
+    <rdf:rest rdf:nodeID="n2e269f6d5e0340378ffe04ff5e92dbc2b8"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://autofix-kg.org/ontology#isDirectPartOf">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:subPropertyOf rdf:resource="http://autofix-kg.org/ontology#isPartOf"/>
+    <rdfs:domain rdf:resource="http://autofix-kg.org/ontology#VehicleElement"/>
+    <rdfs:range rdf:resource="http://autofix-kg.org/ontology#VehicleSystem"/>
+    <rdfs:label>is direct part of</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://autofix-kg.org/ontology#injuryCount">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="http://autofix-kg.org/ontology#Complaint"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    <rdfs:label>injury count</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://autofix-kg.org/ontology#unitCostUSD">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="http://autofix-kg.org/ontology#Part"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    <rdfs:label>unit cost (USD)</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://autofix-kg.org/ontology#FaultCode">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Fault code (OBD-II DTC)</rdfs:label>
+    <rdfs:comment xml:lang="en">A diagnostic trouble code such as P0301.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n2e269f6d5e0340378ffe04ff5e92dbc2b21">
+    <rdf:first rdf:resource="http://autofix-kg.org/ontology#Repair"/>
+    <rdf:rest rdf:nodeID="n2e269f6d5e0340378ffe04ff5e92dbc2b22"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://autofix-kg.org/ontology#FireRelatedComplaint">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Fire-related complaint</rdfs:label>
+    <owl:equivalentClass rdf:nodeID="n2e269f6d5e0340378ffe04ff5e92dbc2b9"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://autofix-kg.org/ontology#narrative">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="http://autofix-kg.org/ontology#Complaint"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label>narrative</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://autofix-kg.org/ontology#dataOrigin">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label>data origin (real / synthetic-sample / curated)</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://autofix-kg.org/ontology#exhibitsFaultCode">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="http://autofix-kg.org/ontology#Vehicle"/>
+    <rdfs:range rdf:resource="http://autofix-kg.org/ontology#FaultCode"/>
+    <rdfs:label>exhibits fault code</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://autofix-kg.org/ontology#remediedBy">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="http://autofix-kg.org/ontology#Recall"/>
+    <rdfs:range rdf:resource="http://autofix-kg.org/ontology#Repair"/>
+    <rdfs:label>remedied by</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://autofix-kg.org/ontology#hasComplaint">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <owl:inverseOf rdf:resource="http://autofix-kg.org/ontology#aboutVehicle"/>
+    <rdfs:label>has complaint</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://autofix-kg.org/ontology#affectsSystem">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="http://autofix-kg.org/ontology#Complaint"/>
+    <rdfs:range rdf:resource="http://autofix-kg.org/ontology#VehicleSystem"/>
+    <rdfs:label>affects system (derived)</rdfs:label>
+    <owl:propertyChainAxiom rdf:nodeID="n2e269f6d5e0340378ffe04ff5e92dbc2b28"/>
+    <owl:propertyChainAxiom rdf:nodeID="n2e269f6d5e0340378ffe04ff5e92dbc2b30"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n2e269f6d5e0340378ffe04ff5e92dbc2b22">
+    <rdf:first rdf:resource="http://autofix-kg.org/ontology#Part"/>
+    <rdf:rest rdf:nodeID="n2e269f6d5e0340378ffe04ff5e92dbc2b23"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://autofix-kg.org/ontology#SuspensionComponent">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://autofix-kg.org/ontology#Component"/>
+    <rdfs:label>Suspension component</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://autofix-kg.org/ontology#replacesComponent">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="http://autofix-kg.org/ontology#Part"/>
+    <rdfs:range rdf:resource="http://autofix-kg.org/ontology#Component"/>
+    <rdfs:label>replaces component</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://autofix-kg.org/ontology#isUniversalFit">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="http://autofix-kg.org/ontology#Part"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#boolean"/>
+    <rdfs:label>universal fit</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://autofix-kg.org/ontology#ofModel">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:domain rdf:resource="http://autofix-kg.org/ontology#Vehicle"/>
+    <rdfs:range rdf:resource="http://autofix-kg.org/ontology#VehicleModel"/>
+    <rdfs:label>of model</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://autofix-kg.org/ontology#involvesComponent">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="http://autofix-kg.org/ontology#Cause"/>
+    <rdfs:range rdf:resource="http://autofix-kg.org/ontology#Component"/>
+    <rdfs:label>involves component</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n2e269f6d5e0340378ffe04ff5e92dbc2b33">
+    <rdf:first rdf:resource="http://autofix-kg.org/ontology#affectsComponent"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n2e269f6d5e0340378ffe04ff5e92dbc2b26">
+    <rdf:first rdf:resource="http://autofix-kg.org/ontology#recallsSystem"/>
+    <rdf:rest rdf:nodeID="n2e269f6d5e0340378ffe04ff5e92dbc2b27"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://autofix-kg.org/ontology#hasProblemWith">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="http://autofix-kg.org/ontology#Vehicle"/>
+    <rdfs:range rdf:resource="http://autofix-kg.org/ontology#VehicleElement"/>
+    <rdfs:label>has problem with</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n2e269f6d5e0340378ffe04ff5e92dbc2b39">
+    <rdf:first rdf:resource="http://autofix-kg.org/ontology#isPartOf"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://autofix-kg.org/ontology#EmissionControlComponent">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://autofix-kg.org/ontology#EngineComponent"/>
+    <rdfs:label>Emission-control component</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://autofix-kg.org/ontology#hasMake">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:domain rdf:resource="http://autofix-kg.org/ontology#VehicleModel"/>
+    <rdfs:range rdf:resource="http://autofix-kg.org/ontology#Make"/>
+    <rdfs:label>has make</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://autofix-kg.org/ontology#VehicleSystem">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://autofix-kg.org/ontology#VehicleElement"/>
+    <rdfs:label>Vehicle system</rdfs:label>
+    <rdfs:comment xml:lang="en">A system or sub-system, e.g. Engine, Ignition System.</rdfs:comment>
+    <owl:disjointWith rdf:resource="http://autofix-kg.org/ontology#Component"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n2e269f6d5e0340378ffe04ff5e92dbc2b2">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://autofix-kg.org/ontology#hasSystemProblem"/>
+    <owl:hasValue rdf:resource="http://autofix-kg.org/resource/System_Engine"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://autofix-kg.org/ontology#ChargingComponent">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://autofix-kg.org/ontology#ElectricalComponent"/>
+    <rdfs:label>Charging component</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n2e269f6d5e0340378ffe04ff5e92dbc2b41">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://autofix-kg.org/ontology#involvesComponent"/>
+    <owl:someValuesFrom rdf:resource="http://autofix-kg.org/ontology#Component"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://autofix-kg.org/ontology#fixesCause">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <owl:inverseOf rdf:resource="http://autofix-kg.org/ontology#isFixedBy"/>
+    <rdfs:label>fixes cause</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://autofix-kg.org/ontology#Cause">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Cause</rdfs:label>
+    <rdfs:comment xml:lang="en">A root cause that explains symptoms/fault codes.</rdfs:comment>
+    <rdfs:subClassOf rdf:nodeID="n2e269f6d5e0340378ffe04ff5e92dbc2b41"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://autofix-kg.org/ontology#Make">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Make</rdfs:label>
+    <rdfs:comment xml:lang="en">Vehicle manufacturer, e.g. Honda.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://autofix-kg.org/ontology#appliesToVehicle">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="http://autofix-kg.org/ontology#Recall"/>
+    <rdfs:range rdf:resource="http://autofix-kg.org/ontology#Vehicle"/>
+    <rdfs:label>applies to vehicle</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://autofix-kg.org/ontology#VehicleModel">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Vehicle model</rdfs:label>
+    <rdfs:comment xml:lang="en">A model line, e.g. Honda Civic.</rdfs:comment>
+    <rdfs:subClassOf rdf:nodeID="n2e269f6d5e0340378ffe04ff5e92dbc2b43"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n2e269f6d5e0340378ffe04ff5e92dbc2b28">
+    <rdf:first rdf:resource="http://autofix-kg.org/ontology#affectsComponent"/>
+    <rdf:rest rdf:nodeID="n2e269f6d5e0340378ffe04ff5e92dbc2b29"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://autofix-kg.org/ontology#hasFire">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="http://autofix-kg.org/ontology#Complaint"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#boolean"/>
+    <rdfs:label>fire reported</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n2e269f6d5e0340378ffe04ff5e92dbc2b12">
+    <rdf:first rdf:nodeID="n2e269f6d5e0340378ffe04ff5e92dbc2b10"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://autofix-kg.org/ontology#BrakeAffectedVehicle">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Vehicle with a brake-system problem</rdfs:label>
+    <owl:equivalentClass rdf:nodeID="n2e269f6d5e0340378ffe04ff5e92dbc2b5"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://autofix-kg.org/ontology#EngineAffectedVehicle">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Vehicle with an engine-system problem</rdfs:label>
+    <owl:equivalentClass rdf:nodeID="n2e269f6d5e0340378ffe04ff5e92dbc2b1"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n2e269f6d5e0340378ffe04ff5e92dbc2b10">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://autofix-kg.org/ontology#hasFire"/>
+    <owl:hasValue rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:hasValue>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n2e269f6d5e0340378ffe04ff5e92dbc2b9">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:intersectionOf rdf:nodeID="n2e269f6d5e0340378ffe04ff5e92dbc2b11"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://autofix-kg.org/ontology#Source">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://autofix-kg.org/ontology#Evidence"/>
+    <rdfs:label>Data source</rdfs:label>
+    <rdfs:comment xml:lang="en">A dataset or document the data came from.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n2e269f6d5e0340378ffe04ff5e92dbc2b3">
+    <rdf:first rdf:resource="http://autofix-kg.org/ontology#Vehicle"/>
+    <rdf:rest rdf:nodeID="n2e269f6d5e0340378ffe04ff5e92dbc2b4"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://autofix-kg.org/ontology#PowertrainComponent">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://autofix-kg.org/ontology#Component"/>
+    <rdfs:label>Powertrain component</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n2e269f6d5e0340378ffe04ff5e92dbc2b40">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://autofix-kg.org/ontology#requiresPart"/>
+    <owl:someValuesFrom rdf:resource="http://autofix-kg.org/ontology#Part"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://autofix-kg.org/ontology#aboutVehicle">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="http://autofix-kg.org/ontology#Complaint"/>
+    <rdfs:range rdf:resource="http://autofix-kg.org/ontology#Vehicle"/>
+    <rdfs:label>about vehicle</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://autofix-kg.org/ontology#fromSource">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:range rdf:resource="http://autofix-kg.org/ontology#Source"/>
+    <rdfs:label>from source</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n2e269f6d5e0340378ffe04ff5e92dbc2b15">
+    <rdf:first rdf:resource="http://autofix-kg.org/ontology#VehicleModel"/>
+    <rdf:rest rdf:nodeID="n2e269f6d5e0340378ffe04ff5e92dbc2b16"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://autofix-kg.org/ontology#supportedByComplaint">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:subPropertyOf rdf:resource="http://autofix-kg.org/ontology#supportedBy"/>
+    <rdfs:range rdf:resource="http://autofix-kg.org/ontology#Complaint"/>
+    <rdfs:label>supported by complaint</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n2e269f6d5e0340378ffe04ff5e92dbc2b23">
+    <rdf:first rdf:resource="http://autofix-kg.org/ontology#Evidence"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://autofix-kg.org/ontology#IntakeAirComponent">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://autofix-kg.org/ontology#EngineComponent"/>
+    <rdfs:label>Intake-air component</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n2e269f6d5e0340378ffe04ff5e92dbc2b14">
+    <rdf:first rdf:resource="http://autofix-kg.org/ontology#Make"/>
+    <rdf:rest rdf:nodeID="n2e269f6d5e0340378ffe04ff5e92dbc2b15"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n2e269f6d5e0340378ffe04ff5e92dbc2b13">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDisjointClasses"/>
+    <owl:members rdf:nodeID="n2e269f6d5e0340378ffe04ff5e92dbc2b14"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://autofix-kg.org/ontology#compatibleWithModel">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="http://autofix-kg.org/ontology#Part"/>
+    <rdfs:range rdf:resource="http://autofix-kg.org/ontology#VehicleModel"/>
+    <rdfs:label>compatible with model</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n2e269f6d5e0340378ffe04ff5e92dbc2b31">
+    <rdf:first rdf:resource="http://autofix-kg.org/ontology#isPartOf"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://autofix-kg.org/ontology#AirBagComponent">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://autofix-kg.org/ontology#Component"/>
+    <rdfs:label>Air bag component</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://autofix-kg.org/ontology#isPossibleCauseOf">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <owl:inverseOf rdf:resource="http://autofix-kg.org/ontology#hasPossibleCause"/>
+    <rdfs:label>is possible cause of</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n2e269f6d5e0340378ffe04ff5e92dbc2b5">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:intersectionOf rdf:nodeID="n2e269f6d5e0340378ffe04ff5e92dbc2b7"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://autofix-kg.org/ontology#StartingComponent">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://autofix-kg.org/ontology#ElectricalComponent"/>
+    <rdfs:label>Starting component</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://autofix-kg.org/ontology#Part">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Part</rdfs:label>
+    <rdfs:comment xml:lang="en">A purchasable replacement part (catalogue entry).</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n2e269f6d5e0340378ffe04ff5e92dbc2b11">
+    <rdf:first rdf:resource="http://autofix-kg.org/ontology#Complaint"/>
+    <rdf:rest rdf:nodeID="n2e269f6d5e0340378ffe04ff5e92dbc2b12"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n2e269f6d5e0340378ffe04ff5e92dbc2b18">
+    <rdf:first rdf:resource="http://autofix-kg.org/ontology#FaultCode"/>
+    <rdf:rest rdf:nodeID="n2e269f6d5e0340378ffe04ff5e92dbc2b19"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n2e269f6d5e0340378ffe04ff5e92dbc2b25">
+    <rdf:first rdf:resource="http://autofix-kg.org/ontology#isPartOf"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://autofix-kg.org/ontology#EngineControlComponent">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://autofix-kg.org/ontology#EngineComponent"/>
+    <rdfs:label>Engine-control component</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://autofix-kg.org/ontology#Evidence">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Evidence</rdfs:label>
+    <rdfs:comment xml:lang="en">Anything that can support a claim (provenance).</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://autofix-kg.org/ontology#IgnitionComponent">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://autofix-kg.org/ontology#EngineComponent"/>
+    <rdfs:label>Ignition component</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://autofix-kg.org/ontology#requiresPart">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="http://autofix-kg.org/ontology#Repair"/>
+    <rdfs:range rdf:resource="http://autofix-kg.org/ontology#Part"/>
+    <rdfs:label>requires part</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://autofix-kg.org/ontology#CoolingComponent">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://autofix-kg.org/ontology#EngineComponent"/>
+    <rdfs:label>Cooling component</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n2e269f6d5e0340378ffe04ff5e92dbc2b20">
+    <rdf:first rdf:resource="http://autofix-kg.org/ontology#Cause"/>
+    <rdf:rest rdf:nodeID="n2e269f6d5e0340378ffe04ff5e92dbc2b21"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://autofix-kg.org/ontology#EngineComponent">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://autofix-kg.org/ontology#PowertrainComponent"/>
+    <rdfs:label>Engine component</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n2e269f6d5e0340378ffe04ff5e92dbc2b42">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://autofix-kg.org/ontology#ofModel"/>
+    <owl:cardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:cardinality>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n2e269f6d5e0340378ffe04ff5e92dbc2b35">
+    <rdf:first rdf:resource="http://autofix-kg.org/ontology#affectsSystem"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n2e269f6d5e0340378ffe04ff5e92dbc2b1">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:intersectionOf rdf:nodeID="n2e269f6d5e0340378ffe04ff5e92dbc2b3"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n2e269f6d5e0340378ffe04ff5e92dbc2b38">
+    <rdf:first rdf:resource="http://autofix-kg.org/ontology#implicatesComponent"/>
+    <rdf:rest rdf:nodeID="n2e269f6d5e0340378ffe04ff5e92dbc2b39"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n2e269f6d5e0340378ffe04ff5e92dbc2b34">
+    <rdf:first rdf:resource="http://autofix-kg.org/ontology#hasComplaint"/>
+    <rdf:rest rdf:nodeID="n2e269f6d5e0340378ffe04ff5e92dbc2b35"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n2e269f6d5e0340378ffe04ff5e92dbc2b24">
+    <rdf:first rdf:resource="http://autofix-kg.org/ontology#recallsComponent"/>
+    <rdf:rest rdf:nodeID="n2e269f6d5e0340378ffe04ff5e92dbc2b25"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n2e269f6d5e0340378ffe04ff5e92dbc2b37">
+    <rdf:first rdf:resource="http://autofix-kg.org/ontology#involvesComponent"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+</rdf:RDF>

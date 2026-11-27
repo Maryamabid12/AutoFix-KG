@@ -1,0 +1,21 @@
+# CQ9 | FILTER + UNION: complaints with a fire or injuries for vehicles of model year >= 2018
+# GRAPH: explicit
+PREFIX af:  <http://autofix-kg.org/ontology#>
+PREFIX afr: <http://autofix-kg.org/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT ?complaint ?vehicle ?component ?reason
+WHERE {
+  { ?c af:hasFire true . BIND("fire" AS ?reason) }
+  UNION
+  { ?c af:injuryCount ?n . FILTER (?n > 0) BIND("injury" AS ?reason) }
+  ?c af:aboutVehicle ?v .
+  ?v af:modelYear ?year ; rdfs:label ?vehicle .
+  OPTIONAL { ?c af:affectsComponent ?comp . ?comp rdfs:label ?componentLabel . }
+  OPTIONAL { ?c af:affectsSystem ?sys . FILTER NOT EXISTS { ?sys af:isPartOf ?bigger . ?c af:affectsSystem ?bigger . FILTER(?bigger != ?sys) } ?sys rdfs:label ?systemLabel . }
+  BIND (COALESCE(?componentLabel, ?systemLabel, "unknown") AS ?component)
+  FILTER (?year >= 2018)
+  BIND (STRAFTER(STR(?c), "Complaint_") AS ?complaint)
+}
+ORDER BY ?vehicle ?complaint

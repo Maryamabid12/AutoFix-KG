@@ -1,0 +1,130 @@
+complaint,vehicle,component,reason
+ODI-11124289,2018 Chevrolet Malibu,Air Bag System,injury
+ODI-11245197,2018 Chevrolet Malibu,Brake System,injury
+ODI-11252465,2018 Chevrolet Malibu,Air Bag System,injury
+ODI-11267339,2018 Chevrolet Malibu,Air Bag System,injury
+ODI-11271586,2018 Chevrolet Malibu,Engine,injury
+ODI-11281925,2018 Chevrolet Malibu,Air Bag System,injury
+ODI-11329661,2018 Chevrolet Malibu,Electrical System,fire
+ODI-11355089,2018 Chevrolet Malibu,Electrical System,fire
+ODI-11417721,2018 Chevrolet Malibu,Air Bag System,injury
+ODI-11424788,2018 Chevrolet Malibu,Engine,fire
+ODI-11437304,2018 Chevrolet Malibu,Air Bag System,injury
+ODI-11501615,2018 Chevrolet Malibu,Air Bag System,injury
+ODI-11530447,2018 Chevrolet Malibu,Air Bag System,injury
+ODI-11555469,2018 Chevrolet Malibu,Steering System,injury
+ODI-11702328,2018 Chevrolet Malibu,Brake System,injury
+ODI-11777109,2018 Chevrolet Malibu,Brake System,injury
+ODI-11079890,2018 Honda CR V,Fuel System,injury
+ODI-11099566,2018 Honda CR V,Air Bag System,injury
+ODI-11128547,2018 Honda CR V,Transmission,injury
+ODI-11132668,2018 Honda CR V,Air Bag System,injury
+ODI-11140400,2018 Honda CR V,Engine,fire
+ODI-11163544,2018 Honda CR V,Fuel System,injury
+ODI-11181612,2018 Honda CR V,Steering System,injury
+ODI-11183805,2018 Honda CR V,Brake System,injury
+ODI-11203502,2018 Honda CR V,Air Bag System,injury
+ODI-11242397,2018 Honda CR V,Brake System,injury
+ODI-11287480,2018 Honda CR V,Air Bag System,injury
+ODI-11287858,2018 Honda CR V,Air Bag System,injury
+ODI-11306345,2018 Honda CR V,Brake System,injury
+ODI-11308498,2018 Honda CR V,Steering System,injury
+ODI-11309983,2018 Honda CR V,Brake System,injury
+ODI-11342751,2018 Honda CR V,Air Bag System,injury
+ODI-11415837,2018 Honda CR V,Steering System,injury
+ODI-11458948,2018 Honda CR V,Brake System,injury
+ODI-11483775,2018 Honda CR V,Air Bag System,injury
+ODI-11499024,2018 Honda CR V,Air Bag System,injury
+ODI-11514833,2018 Honda CR V,Air Bag System,injury
+ODI-11538819,2018 Honda CR V,Air Bag System,injury
+ODI-11635318,2018 Honda CR V,Brake System,injury
+ODI-11689638,2018 Honda CR V,Electrical System,injury
+ODI-11115413,2018 Hyundai Sonata,Brake System,injury
+ODI-11173563,2018 Hyundai Sonata,Brake System,injury
+ODI-11231239,2018 Hyundai Sonata,Engine,fire
+ODI-11301284,2018 Hyundai Sonata,Engine,fire
+ODI-11311761,2018 Hyundai Sonata,Engine,injury
+ODI-11491648,2018 Hyundai Sonata,Engine,fire
+ODI-11509454,2018 Hyundai Sonata,Brake System,injury
+ODI-11531271,2018 Hyundai Sonata,Engine,fire
+ODI-11571357,2018 Hyundai Sonata,Brake System,injury
+ODI-11573805,2018 Hyundai Sonata,Fuel System,fire
+ODI-11588897,2018 Hyundai Sonata,Engine,injury
+ODI-11600973,2018 Hyundai Sonata,Brake System,fire
+ODI-11600973,2018 Hyundai Sonata,Brake System,injury
+ODI-11671656,2018 Hyundai Sonata,Engine,fire
+ODI-11672013,2018 Hyundai Sonata,Electrical System,fire
+ODI-11714245,2018 Hyundai Sonata,Engine,fire
+ODI-11745212,2018 Hyundai Sonata,Engine,fire
+ODI-11123272,2018 Nissan Sentra,Air Bag System,injury
+ODI-11310332,2018 Nissan Sentra,Engine,fire
+ODI-11310332,2018 Nissan Sentra,Engine,injury
+ODI-11343613,2018 Nissan Sentra,Air Bag System,injury
+ODI-11365612,2018 Nissan Sentra,Brake System,fire
+ODI-11421729,2018 Nissan Sentra,Engine,fire
+ODI-11449812,2018 Nissan Sentra,Air Bag System,injury
+ODI-11633783,2018 Nissan Sentra,Air Bag System,injury
+ODI-11657020,2018 Nissan Sentra,Air Bag System,injury
+ODI-11040851,2018 Toyota Camry,Steering System,injury
+ODI-11130548,2018 Toyota Camry,Air Bag System,injury
+ODI-11152878,2018 Toyota Camry,Air Bag System,injury
+ODI-11163259,2018 Toyota Camry,Air Bag System,injury
+ODI-11173889,2018 Toyota Camry,Air Bag System,injury
+ODI-11204977,2018 Toyota Camry,Electrical System,injury
+ODI-11331307,2018 Toyota Camry,Transmission,injury
+ODI-11350392,2018 Toyota Camry,Air Bag System,injury
+ODI-11363146,2018 Toyota Camry,Air Bag System,injury
+ODI-11403716,2018 Toyota Camry,Electrical System,fire
+ODI-11429574,2018 Toyota Camry,Air Bag System,injury
+ODI-11436081,2018 Toyota Camry,Air Bag System,injury
+ODI-11436097,2018 Toyota Camry,Steering System,injury
+ODI-11441579,2018 Toyota Camry,Brake System,injury
+ODI-11448732,2018 Toyota Camry,Brake System,fire
+ODI-11448732,2018 Toyota Camry,Brake System,injury
+ODI-11449237,2018 Toyota Camry,Air Bag System,injury
+ODI-11467789,2018 Toyota Camry,Brake System,injury
+ODI-11471280,2018 Toyota Camry,Brake System,injury
+ODI-11498171,2018 Toyota Camry,Air Bag System,injury
+ODI-11514597,2018 Toyota Camry,Air Bag System,injury
+ODI-11547689,2018 Toyota Camry,Air Bag System,injury
+ODI-11629504,2018 Toyota Camry,Steering System,injury
+ODI-11701073,2018 Toyota Camry,Steering System,fire
+ODI-11210146,2019 Honda Civic,Electrical System,injury
+ODI-11219727,2019 Honda Civic,Brake System,injury
+ODI-11245657,2019 Honda Civic,Air Bag System,injury
+ODI-11282772,2019 Honda Civic,Brake System,injury
+ODI-11315486,2019 Honda Civic,Air Bag System,injury
+ODI-11441360,2019 Honda Civic,Brake System,injury
+ODI-11472553,2019 Honda Civic,Brake System,injury
+ODI-11602260,2019 Honda Civic,Brake System,injury
+ODI-11265995,2019 Hyundai Tucson,Engine,fire
+ODI-11291025,2019 Hyundai Tucson,Air Bag System,injury
+ODI-11378269,2019 Hyundai Tucson,Engine,fire
+ODI-11462245,2019 Hyundai Tucson,Engine,fire
+ODI-11489544,2019 Hyundai Tucson,Brake System,injury
+ODI-11519665,2019 Hyundai Tucson,Fuel System,fire
+ODI-11522591,2019 Hyundai Tucson,Brake System,injury
+ODI-11529534,2019 Hyundai Tucson,Brake System,fire
+ODI-11563969,2019 Hyundai Tucson,Fuel System,fire
+ODI-11569111,2019 Hyundai Tucson,Brake System,fire
+ODI-11583313,2019 Hyundai Tucson,Air Bag System,injury
+ODI-11594075,2019 Hyundai Tucson,Engine,fire
+ODI-11607901,2019 Hyundai Tucson,Air Bag System,injury
+ODI-11644763,2019 Hyundai Tucson,Fuel System,fire
+ODI-11737337,2019 Hyundai Tucson,Fuel System,fire
+ODI-11761578,2019 Hyundai Tucson,Engine,fire
+ODI-11270194,2019 Toyota RAV4,Steering System,injury
+ODI-11428020,2019 Toyota RAV4,Steering System,injury
+ODI-11443034,2019 Toyota RAV4,Brake System,injury
+ODI-11548953,2019 Toyota RAV4,Air Bag System,injury
+ODI-11559958,2019 Toyota RAV4,Electrical System,injury
+ODI-11571200,2019 Toyota RAV4,Air Bag System,injury
+ODI-11616751,2019 Toyota RAV4,Brake System,injury
+ODI-11629204,2019 Toyota RAV4,Air Bag System,injury
+ODI-11632904,2019 Toyota RAV4,Electrical System,fire
+ODI-11697378,2019 Toyota RAV4,Air Bag System,injury
+ODI-11707386,2019 Toyota RAV4,Fuel System,fire
+ODI-11734121,2019 Toyota RAV4,Brake System,injury
+ODI-11740007,2019 Toyota RAV4,Air Bag System,injury
+ODI-11772208,2019 Toyota RAV4,Steering System,fire
+ODI-11772208,2019 Toyota RAV4,Steering System,injury

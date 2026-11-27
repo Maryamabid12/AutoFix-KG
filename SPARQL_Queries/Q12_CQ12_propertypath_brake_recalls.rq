@@ -1,0 +1,18 @@
+# CQ12 | Property path (isDirectPartOf*): recalls on the Brake System or on any component/sub-system inside it, the vehicles affected and the remedy (if known)
+# GRAPH: explicit
+PREFIX af:  <http://autofix-kg.org/ontology#>
+PREFIX afr: <http://autofix-kg.org/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT ?recall ?recalledItem ?vehicle ?remedy
+WHERE {
+  ?r a af:Recall ; af:appliesToVehicle ?v .
+  { ?r af:recallsComponent ?c . ?c af:isDirectPartOf+ afr:System_BrakeSystem ; rdfs:label ?recalledItem . }
+  UNION
+  { ?r af:recallsSystem ?s . ?s af:isDirectPartOf* afr:System_BrakeSystem ; rdfs:label ?recalledItem . }
+  ?v rdfs:label ?vehicle .
+  OPTIONAL { ?r af:remediedBy ?rep . ?rep rdfs:label ?remedy . }
+  BIND (STRAFTER(STR(?r), "Recall_") AS ?recall)
+}
+ORDER BY ?recall ?vehicle

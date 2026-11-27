@@ -1,0 +1,13 @@
+# CQ14 | Property path (isDirectPartOf+): every system and component below the Engine, with its direct parent
+# GRAPH: explicit
+PREFIX af:  <http://autofix-kg.org/ontology#>
+PREFIX afr: <http://autofix-kg.org/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT ?element ?parent
+WHERE {
+  ?x af:isDirectPartOf+ afr:System_Engine ; af:isDirectPartOf ?p ; rdfs:label ?element .
+  ?p rdfs:label ?parent .
+}
+ORDER BY ?parent ?element

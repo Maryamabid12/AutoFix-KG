@@ -1,0 +1,20 @@
+Explicit triples (ontology + data): 217843
+New meaningful inferred triples   : 63425
+Materialized total                : 281268
+Inconsistent (owl:Nothing members): False
+Inferred triples by predicate:
+  type                     23064
+  hasComplaint             21407
+  affectsSystem            17713
+  hasProblemWith           326
+  hasSystemProblem         325
+  isPartOf                 113
+  implicatesSystem         97
+  recallsSystem            83
+  domain                   70
+  isPossibleCauseOf        64
+  implicatesComponent      64
+  range                    50
+  fixesCause               46
+  supportedBy              2
+  hasComponentProblem      1

@@ -1,0 +1,33 @@
+code,description_clean,description_raw_github,in_github_dataset,raw_matches_clean,symptom_ids,cause_ids
+P0300,Random/Multiple Cylinder Misfire Detected,Cylinder 12 Contribution/Range Fault,yes,no,EngineMisfire;EngineShaking;CheckEngineLight,FailedIgnitionCoil;WornSparkPlug;CloggedFuelInjector;VacuumLeak;FailingFuelPump
+P0301,Cylinder 1 Misfire Detected,Random/Multiple Cylinder Misfire Detected,yes,no,EngineMisfire;EngineShaking;CheckEngineLight,FailedIgnitionCoil;WornSparkPlug;CloggedFuelInjector
+P0302,Cylinder 2 Misfire Detected,Cylinder 1 Misfire Detected,yes,no,EngineMisfire;EngineShaking;CheckEngineLight,FailedIgnitionCoil;WornSparkPlug;CloggedFuelInjector
+P0303,Cylinder 3 Misfire Detected,Cylinder 2 Misfire Detected,yes,no,EngineMisfire;EngineShaking;CheckEngineLight,FailedIgnitionCoil;WornSparkPlug;CloggedFuelInjector
+P0304,Cylinder 4 Misfire Detected,Cylinder 3 Misfire Detected,yes,no,EngineMisfire;EngineShaking;CheckEngineLight,FailedIgnitionCoil;WornSparkPlug;CloggedFuelInjector
+P0171,System Too Lean (Bank 1),Fuel Trim Malfunction (Bank 1),yes,no,CheckEngineLight;PoorFuelEconomy;LossOfPower,VacuumLeak;DirtyMAFSensor;FailingFuelPump;CloggedFuelFilter
+P0172,System Too Rich (Bank 1),Fuel Trim System Lean (Bank 1),yes,no,CheckEngineLight;BlackSmoke;PoorFuelEconomy,LeakingFuelInjector;FaultyCoolantTempSensor;DirtyMAFSensor
+P0420,Catalyst System Efficiency Below Threshold (Bank 1),"Secondary Air Injection System Relay ""B"" Circuit Malfunction",yes,no,CheckEngineLight;RottenEggSmell,DegradedCatalyst;FailedO2Sensor
+P0430,Catalyst System Efficiency Below Threshold (Bank 2),Catalyst Temperature Sensor High Input (Bank 1),yes,no,CheckEngineLight;RottenEggSmell,DegradedCatalyst;FailedO2Sensor
+P0128,Coolant Thermostat (Coolant Temperature Below Thermostat Regulating Temperature),Insufficient Coolant Temperature for Stable Operation,yes,no,CheckEngineLight;WeakHeater,ThermostatStuckOpen;FaultyCoolantTempSensor
+P0335,Crankshaft Position Sensor A Circuit Malfunction,Knock Sensor 2 Circuit Intermittent (Bank 2),yes,no,EngineStalling;HardStart;CheckEngineLight,FailedCrankSensor
+P0340,Camshaft Position Sensor A Circuit Malfunction (Bank 1 or Single Sensor),Crankshaft Position Sensor A Circuit Intermittent,yes,no,HardStart;EngineStalling;CheckEngineLight,FailedCamSensor
+P0562,System Voltage Low,System Voltage Unstable,yes,no,BatteryLightOn;DimLights,WornAlternator;WeakBattery
+P0455,Evaporative Emission System Leak Detected (Large Leak),Evaporative Emission Control System Pressure Sensor Intermittent,yes,no,CheckEngineLight;FuelCapMessage,LooseGasCap;FailedPurgeValve
+P0442,Evaporative Emission System Leak Detected (Small Leak),Evaporative Emission Control System Incorrect Purge Flow,yes,no,CheckEngineLight,LooseGasCap;FailedPurgeValve
+P0401,Exhaust Gas Recirculation Flow Insufficient Detected,Exhaust Gas Recirculation Flow Malfunction,yes,no,CheckEngineLight;EngineShaking,StuckEGRValve
+P0101,Mass or Volume Air Flow Circuit Range/Performance Problem,Mass or Volume Air Flow Circuit Range/Performance Problem,yes,yes,CheckEngineLight;LossOfPower;EngineStalling,DirtyMAFSensor;VacuumLeak
+P0131,O2 Sensor Circuit Low Voltage (Bank 1 Sensor 1),O2 Sensor Circuit Malfunction (Bank 1 Sensor 1),yes,no,CheckEngineLight;PoorFuelEconomy,FailedO2Sensor
+P0135,O2 Sensor Heater Circuit Malfunction (Bank 1 Sensor 1),O2 Sensor Circuit No Activity Detected (Bank 1 Sensor 1),yes,no,CheckEngineLight,FailedO2Sensor
+P0087,Fuel Rail/System Pressure Too Low,,no,n/a,LossOfPower;HardStart;EngineStalling,FailingFuelPump;CloggedFuelFilter
+P0217,Engine Coolant Over Temperature Condition,Injection Timing Control Circuit Malfunction,yes,no,Overheating;CheckEngineLight,ThermostatStuckClosed;FailingWaterPump;BlockedRadiator;FailedCoolingFan
+P0700,Transmission Control System (MIL Request),Fuel Level Output Circuit Malfunction,yes,no,LimpMode;HarshShifting,FailedTCM;WornShiftSolenoid
+P0715,Input/Turbine Speed Sensor A Circuit Malfunction,Transmission Fluid Temperature Sensor Circuit Intermittent,yes,no,HarshShifting;LimpMode,FailedInputSpeedSensor
+P0741,Torque Converter Clutch Circuit Performance or Stuck Off,Torque Converter Clutch Circuit Malfuction,yes,no,TransSlipping;HarshShifting,TorqueConverterFailure;WornShiftSolenoid
+P0520,Engine Oil Pressure Sensor/Switch A Circuit Malfunction,Closed Throttle Position Switch Malfunction,yes,no,LowOilPressureWarning;CheckEngineLight,FaultyOilPressureSensor
+P0524,Engine Oil Pressure Too Low,,no,n/a,LowOilPressureWarning,WornOilPump;FaultyOilPressureSensor
+P0606,Control Module Processor Fault (ECM/PCM),Internal Control Module Read Only Memory (ROM) Error,yes,no,CheckEngineLight;EngineStalling;LimpMode,ECMFault
+P0620,Generator Control Circuit Malfunction,"Control Module VSS Output ""B"" Malfunction",yes,no,BatteryLightOn,WornAlternator
+P0615,Starter Relay Circuit Malfunction,,no,n/a,NoStartClick,BadStarterRelay;FailedStarter
+C0035,Left Front Wheel Speed Sensor Circuit,,no,n/a,ABSLightOn,FailedWheelSpeedSensor
+C0040,Right Front Wheel Speed Sensor Circuit,,no,n/a,ABSLightOn,FailedWheelSpeedSensor
+U0100,Lost Communication With ECM/PCM A,,no,n/a,CheckEngineLight;EngineStalling,ECMFault

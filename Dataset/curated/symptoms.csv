@@ -1,0 +1,30 @@
+symptom_id,label
+EngineShaking,Engine shaking / rough idle
+EngineMisfire,Engine misfire / hesitation
+CheckEngineLight,Check engine light on
+PoorFuelEconomy,Poor fuel economy
+HardStart,Hard starting / long crank
+EngineStalling,Engine stalling
+LossOfPower,Loss of power
+Overheating,Engine overheating
+WeakHeater,Poor cabin heater output
+CoolantLoss,Coolant leak / low coolant
+BrakeSqueal,Squealing noise when braking
+BrakeGrinding,Grinding noise when braking
+BrakePedalVibration,Vibration when braking
+ABSLightOn,ABS warning light on
+HeavySteering,Heavy / stiff steering
+SteeringWhine,Whining noise when steering
+BatteryLightOn,Battery / charging warning light
+DimLights,Dim or flickering lights
+NoStartClick,"No start, clicking sound"
+TransSlipping,Transmission slipping
+HarshShifting,Harsh or delayed shifting
+LimpMode,Transmission limp mode
+FuelSmell,Raw fuel smell
+BlackSmoke,Black exhaust smoke
+RottenEggSmell,Rotten-egg smell from exhaust
+AirbagLightOn,Air bag warning light on
+LowOilPressureWarning,Low oil pressure warning
+SuspensionClunk,Clunking noise over bumps
+FuelCapMessage,Loose fuel cap message

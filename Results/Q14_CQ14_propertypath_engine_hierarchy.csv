@@ -1,0 +1,30 @@
+element,parent
+Coolant Temperature Sensor,Cooling System
+Cooling Fan,Cooling System
+Radiator,Cooling System
+Thermostat,Cooling System
+Water Pump,Cooling System
+Catalytic Converter,Emission Control System
+EGR Valve,Emission Control System
+EVAP Purge Valve,Emission Control System
+Fuel Filler Cap,Emission Control System
+Oxygen (O2) Sensor,Emission Control System
+Cooling System,Engine
+Emission Control System,Engine
+Engine Control System,Engine
+Fuel System,Engine
+Ignition System,Engine
+Intake Air System,Engine
+Lubrication System,Engine
+Camshaft Position Sensor,Engine Control System
+Crankshaft Position Sensor,Engine Control System
+Engine Control Module (ECM),Engine Control System
+Fuel Filter,Fuel System
+Fuel Injector,Fuel System
+Fuel Pump,Fuel System
+Ignition Coil,Ignition System
+Spark Plug,Ignition System
+Mass Air Flow Sensor,Intake Air System
+Vacuum Hose,Intake Air System
+Oil Pressure Sensor,Lubrication System
+Oil Pump,Lubrication System

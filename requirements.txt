@@ -1,0 +1,6 @@
+rdflib>=7.0
+owlrl>=6.0
+networkx
+matplotlib
+python-docx
+requests
