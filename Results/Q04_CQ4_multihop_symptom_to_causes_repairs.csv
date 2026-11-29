@@ -1,6 +1,0 @@
-cause,faultCodes,repairs
-Clogged fuel injector,"P0301, P0303, P0304, P0302, P0300",Clean fuel injectors | Replace fuel injector
-Failed ignition coil,"P0301, P0303, P0304, P0302, P0300",Replace ignition coil
-Intake vacuum leak,"P0101, P0171, P0300",Replace vacuum hose
-Stuck or clogged EGR valve,P0401,Clean EGR valve | Replace EGR valve
-Worn or fouled spark plug,"P0301, P0303, P0304, P0302, P0300",Replace spark plugs
