@@ -1,0 +1,19 @@
+system_id,label,parent_system_id,component_class,component_class_parent
+Powertrain,Powertrain,,PowertrainComponent,
+Engine,Engine,Powertrain,EngineComponent,PowertrainComponent
+IgnitionSystem,Ignition System,Engine,IgnitionComponent,EngineComponent
+FuelSystem,Fuel System,Engine,FuelComponent,EngineComponent
+CoolingSystem,Cooling System,Engine,CoolingComponent,EngineComponent
+LubricationSystem,Lubrication System,Engine,LubricationComponent,EngineComponent
+EmissionControlSystem,Emission Control System,Engine,EmissionControlComponent,EngineComponent
+IntakeAirSystem,Intake Air System,Engine,IntakeAirComponent,EngineComponent
+EngineControlSystem,Engine Control System,Engine,EngineControlComponent,EngineComponent
+Transmission,Transmission,Powertrain,TransmissionComponent,PowertrainComponent
+ElectricalSystem,Electrical System,,ElectricalComponent,
+ChargingSystem,Charging System,ElectricalSystem,ChargingComponent,ElectricalComponent
+StartingSystem,Starting System,ElectricalSystem,StartingComponent,ElectricalComponent
+BrakeSystem,Brake System,,BrakeComponent,
+ABSSystem,Anti-lock Brake System (ABS),BrakeSystem,ABSComponent,BrakeComponent
+SteeringSystem,Steering System,,SteeringComponent,
+SuspensionSystem,Suspension System,,SuspensionComponent,
+AirBagSystem,Air Bag System,,AirBagComponent,

@@ -1,0 +1,13 @@
+recall_id,vehicle_ids,component_id,summary,remedy_repair_id,data_origin
+SAMPLE-RC001,Hyundai_Sonata_2018;Hyundai_Tucson_2016;Honda_Accord_2014,AirbagModule,SAMPLE RECALL. Air Bag Module may fail prematurely; dealer will inspect and replace.,ReplaceAirbagModule,synthetic-sample
+SAMPLE-RC002,Hyundai_Tucson_2016;Chevrolet_Malibu_2018;Toyota_RAV4_2019,FuelPump,SAMPLE RECALL. Fuel Pump may fail prematurely; dealer will inspect and replace.,ReplaceFuelPump,synthetic-sample
+SAMPLE-RC003,Ford_Escape_2017;Chevrolet_Silverado_2015,Alternator,SAMPLE RECALL. Alternator may fail prematurely; dealer will inspect and replace.,ReplaceAlternator,synthetic-sample
+SAMPLE-RC004,Ford_Escape_2017;Nissan_Sentra_2015;Hyundai_Sonata_2018,BrakeRotor,SAMPLE RECALL. Brake Rotor may fail prematurely; dealer will inspect and replace.,ReplaceBrakeRotors,synthetic-sample
+SAMPLE-RC005,Hyundai_Sonata_2015;Chevrolet_Silverado_2015;Honda_CR_V_2018,CatalyticConverter,SAMPLE RECALL. Catalytic Converter may fail prematurely; dealer will inspect and replace.,ReplaceCatalyticConverter,synthetic-sample
+SAMPLE-RC006,Honda_Civic_2017;Ford_Escape_2014,IgnitionCoil,SAMPLE RECALL. Ignition Coil may fail prematurely; dealer will inspect and replace.,ReplaceIgnitionCoil,synthetic-sample
+SAMPLE-RC007,Hyundai_Elantra_2014;Nissan_Altima_2013,SteeringRack,SAMPLE RECALL. Steering Rack may fail prematurely; dealer will inspect and replace.,ReplaceSteeringRack,synthetic-sample
+SAMPLE-RC008,Honda_Civic_2019;Toyota_Corolla_2014;Toyota_RAV4_2016,WaterPump,SAMPLE RECALL. Water Pump may fail prematurely; dealer will inspect and replace.,ReplaceWaterPump,synthetic-sample
+SAMPLE-RC009,Honda_Civic_2019;Honda_Civic_2015,TorqueConverter,SAMPLE RECALL. Torque Converter may fail prematurely; dealer will inspect and replace.,ReplaceTorqueConverter,synthetic-sample
+SAMPLE-RC010,Nissan_Altima_2013;Hyundai_Sonata_2018;Chevrolet_Malibu_2018,StarterMotor,SAMPLE RECALL. Starter Motor may fail prematurely; dealer will inspect and replace.,ReplaceStarter,synthetic-sample
+SAMPLE-RC011,Honda_CR_V_2015;Nissan_Sentra_2015;Honda_Civic_2017;Toyota_Corolla_2014,BrakeCaliper,SAMPLE RECALL. Brake Caliper may fail prematurely; dealer will inspect and replace.,ReplaceBrakeCaliper,synthetic-sample
+SAMPLE-RC012,Honda_CR_V_2018;Toyota_Camry_2015,WheelSpeedSensor,SAMPLE RECALL. Wheel Speed Sensor may fail prematurely; dealer will inspect and replace.,ReplaceWheelSpeedSensor,synthetic-sample
