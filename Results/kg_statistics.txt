@@ -1,0 +1,5 @@
+Ontology (T-Box) triples        : 416
+Instance data (A-Box) triples   : 217427
+Total explicit triples          : 217843
+Distinct subjects (A-Box)       : 21908
+Complaint data mode             : real

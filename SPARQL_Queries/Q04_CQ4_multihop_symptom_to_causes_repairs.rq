@@ -1,0 +1,17 @@
+# CQ4 | Multi-hop + OPTIONAL + aggregation: causes of 'engine shaking', the fault codes that point to them and the repairs (Symptom -> Cause -> FaultCode / Repair)
+# GRAPH: explicit
+PREFIX af:  <http://autofix-kg.org/ontology#>
+PREFIX afr: <http://autofix-kg.org/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT ?cause
+       (GROUP_CONCAT(DISTINCT ?code; separator=", ") AS ?faultCodes)
+       (GROUP_CONCAT(DISTINCT ?repair; separator=" | ") AS ?repairs)
+WHERE {
+  ?c a af:Cause ; rdfs:label ?cause ; af:producesSymptom afr:Symptom_EngineShaking .
+  OPTIONAL { ?f af:hasPossibleCause ?c ; af:dtcCode ?code . }
+  OPTIONAL { ?c af:isFixedBy ?r . ?r rdfs:label ?repair . }
+}
+GROUP BY ?cause
+ORDER BY ?cause

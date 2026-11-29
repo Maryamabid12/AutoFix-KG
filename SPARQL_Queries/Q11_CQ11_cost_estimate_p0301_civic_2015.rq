@@ -1,0 +1,18 @@
+# CQ11 | Aggregation over a multi-hop path: estimated repair cost (compatible parts + labour at an assumed 90 USD/h) for P0301 on a 2015 Honda Civic
+# GRAPH: explicit
+PREFIX af:  <http://autofix-kg.org/ontology#>
+PREFIX afr: <http://autofix-kg.org/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT ?cause ?repair ?labourHours (SUM(?partCost) AS ?partsUSD) (SUM(?partCost) + ?labourHours * 90 AS ?estimateUSD)
+WHERE {
+  afr:Vehicle_Honda_Civic_2015 af:exhibitsFaultCode afr:DTC_P0301 ; af:ofModel ?m .
+  afr:DTC_P0301 af:hasPossibleCause ?c .
+  ?c rdfs:label ?cause ; af:isFixedBy ?r .
+  ?r rdfs:label ?repair ; af:laborHours ?labourHours ; af:requiresPart ?p .
+  ?p af:unitCostUSD ?partCost .
+  FILTER ( EXISTS { ?p af:compatibleWithModel ?m } || EXISTS { ?p af:isUniversalFit true } )
+}
+GROUP BY ?cause ?repair ?labourHours
+ORDER BY ?estimateUSD

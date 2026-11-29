@@ -1,0 +1,20 @@
+# CQ3 | Aggregation + FILTER: top 5 affected components (or systems, when NHTSA only names a system) by complaints for model years >= 2015, with average crashes and injuries per complaint
+# GRAPH: explicit
+PREFIX af:  <http://autofix-kg.org/ontology#>
+PREFIX afr: <http://autofix-kg.org/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT ?component (COUNT(DISTINCT ?c) AS ?complaints) (ROUND(100*AVG(?crash))/100 AS ?avgCrashes) (ROUND(100*AVG(?inj))/100 AS ?avgInjuries)
+WHERE {
+  ?c a af:Complaint ; af:aboutVehicle ?v ; af:crashCount ?crash ; af:injuryCount ?inj .
+  ?v af:modelYear ?year .
+  { ?c af:affectsComponent ?e }
+  UNION
+  { ?c af:affectsSystem ?e . FILTER NOT EXISTS { ?c af:affectsComponent ?anyComponent } }
+  ?e rdfs:label ?component .
+  FILTER (?year >= 2015)
+}
+GROUP BY ?component
+ORDER BY DESC(?complaints) ?component
+LIMIT 5

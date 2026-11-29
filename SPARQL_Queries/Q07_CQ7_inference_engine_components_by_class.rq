@@ -1,0 +1,15 @@
+# CQ7 | Inference-dependent (rdfs:subClassOf): all components that are EngineComponents although only typed as Ignition/Fuel/Cooling/... components
+# GRAPH: inferred
+PREFIX af:  <http://autofix-kg.org/ontology#>
+PREFIX afr: <http://autofix-kg.org/resource/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT ?component ?specificClass
+WHERE {
+  ?x a af:EngineComponent ; rdfs:label ?component .
+  ?x a ?specificClass .
+  ?specificClass rdfs:subClassOf af:EngineComponent .
+  FILTER (?specificClass != af:EngineComponent)
+}
+ORDER BY ?specificClass ?component
